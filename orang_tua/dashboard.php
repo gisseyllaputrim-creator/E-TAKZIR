@@ -1,15 +1,11 @@
 <?php
 session_start();
-
 if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'orang_tua') {
     header("Location: ../login.php");
     exit;
 }
-
 include '../koneksi.php';
-
 $id_user = $_SESSION['id_user'];
-
 $query = mysqli_prepare($conn, "
     SELECT orang_tua.nama_orang_tua,
            orang_tua.no_hp,
@@ -21,18 +17,15 @@ $query = mysqli_prepare($conn, "
     JOIN santri ON orang_tua.id_santri = santri.id_santri
     WHERE orang_tua.id_user = ?
 ");
-
 mysqli_stmt_bind_param($query, "i", $id_user);
 mysqli_stmt_execute($query);
 $hasil = mysqli_stmt_get_result($query);
 $data_anak = mysqli_fetch_assoc($hasil);
-
 if (!$data_anak) {
     die("Data orang tua atau santri tidak ditemukan.");
 }
 
 $id_santri = $data_anak['id_santri'];
-
 $total = mysqli_prepare($conn, "
     SELECT COALESCE(SUM(poin), 0) AS total_poin
     FROM pelanggaran
@@ -43,7 +36,6 @@ mysqli_stmt_bind_param($total, "i", $id_santri);
 mysqli_stmt_execute($total);
 $hasil_total = mysqli_stmt_get_result($total);
 $jumlah_poin = mysqli_fetch_assoc($hasil_total);
-
 $riwayat = mysqli_prepare($conn, "
     SELECT * FROM pelanggaran
     WHERE id_santri = ?
