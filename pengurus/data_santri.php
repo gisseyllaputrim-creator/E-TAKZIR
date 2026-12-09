@@ -236,13 +236,31 @@ if (isset($_GET['edit'])) {
     $editData = mysqli_fetch_assoc($hasil_edit);
 }
 
-// DAFTAR SANTRI
-$data = mysqli_query($conn,
-    "SELECT santri.*, users.username
-     FROM santri
-     JOIN users ON santri.id_user = users.id_user
-     ORDER BY santri.id_santri DESC"
-);
+// FITUR PENCARIAN SANTRI
+$cari = isset($_GET['cari']) ? trim($_GET['cari']) : "";
+
+$sql = "SELECT santri.*, users.username
+        FROM santri
+        JOIN users ON santri.id_user = users.id_user";
+
+if ($cari != "") {
+    $sql .= " WHERE santri.nama_santri LIKE ?
+              OR santri.kelas LIKE ?";
+}
+
+$sql .= " ORDER BY santri.id_santri DESC";
+
+$stmt_data = mysqli_prepare($conn, $sql);
+
+if ($cari != "") {
+    $kata_kunci = "%" . $cari . "%";
+    mysqli_stmt_bind_param($stmt_data, "ss",
+        $kata_kunci, $kata_kunci
+    );
+}
+
+mysqli_stmt_execute($stmt_data);
+$data = mysqli_stmt_get_result($stmt_data);
 ?>
 
 <!DOCTYPE html>
@@ -391,6 +409,24 @@ $data = mysqli_query($conn,
 
         <h5 class="mb-3">Daftar Santri</h5>
 
+        <!-- FORM PENCARIAN -->
+        <form method="GET" action="data_santri.php" class="mb-3">
+            <div class="input-group">
+                <input type="text" name="cari"
+                    class="form-control"
+                    placeholder="Cari nama atau kelas santri..."
+                    value="<?php echo htmlspecialchars($cari); ?>">
+
+                <button type="submit" class="btn btn-primary">
+                    Cari
+                </button>
+
+                <a href="data_santri.php" class="btn btn-secondary">
+                    Reset
+                </a>
+            </div>
+        </form>
+
         <div class="table-responsive">
             <table class="table table-bordered table-striped">
 
@@ -408,46 +444,58 @@ $data = mysqli_query($conn,
                 <tbody>
                     <?php $no = 1; ?>
 
-                    <?php while ($row = mysqli_fetch_assoc($data)) { ?>
+                    <?php if (mysqli_num_rows($data) > 0) { ?>
+
+                        <?php while ($row = mysqli_fetch_assoc($data)) { ?>
+                            <tr>
+                                <td><?php echo $no++; ?></td>
+
+                                <td>
+                                    <?php echo htmlspecialchars($row['nama_santri']); ?>
+                                </td>
+
+                                <td>
+                                    <?php echo htmlspecialchars($row['kelas']); ?>
+                                </td>
+
+                                <td>
+                                    <?php echo htmlspecialchars($row['jenis_kelamin']); ?>
+                                </td>
+
+                                <td>
+                                    <?php echo htmlspecialchars($row['username']); ?>
+                                </td>
+
+                                <td>
+                                    <a href="data_santri.php?edit=<?php echo $row['id_santri']; ?>"
+                                       class="btn btn-warning btn-sm mb-1">
+                                        Edit
+                                    </a>
+
+                                    <form method="POST" class="d-inline"
+                                        onsubmit="return confirm('Yakin ingin menghapus data santri ini?');">
+
+                                        <input type="hidden" name="id_santri"
+                                            value="<?php echo $row['id_santri']; ?>">
+
+                                        <button type="submit" name="hapus"
+                                            class="btn btn-danger btn-sm mb-1">
+                                            Hapus
+                                        </button>
+
+                                    </form>
+                                </td>
+                            </tr>
+                        <?php } ?>
+
+                    <?php } else { ?>
+
                         <tr>
-                            <td><?php echo $no++; ?></td>
-
-                            <td>
-                                <?php echo htmlspecialchars($row['nama_santri']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($row['kelas']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($row['jenis_kelamin']); ?>
-                            </td>
-
-                            <td>
-                                <?php echo htmlspecialchars($row['username']); ?>
-                            </td>
-
-                            <td>
-                                <a href="data_santri.php?edit=<?php echo $row['id_santri']; ?>"
-                                   class="btn btn-warning btn-sm mb-1">
-                                    Edit
-                                </a>
-
-                                <form method="POST" class="d-inline"
-                                    onsubmit="return confirm('Yakin ingin menghapus data santri ini?');">
-
-                                    <input type="hidden" name="id_santri"
-                                        value="<?php echo $row['id_santri']; ?>">
-
-                                    <button type="submit" name="hapus"
-                                        class="btn btn-danger btn-sm mb-1">
-                                        Hapus
-                                    </button>
-
-                                </form>
+                            <td colspan="6" class="text-center text-muted">
+                                Data santri tidak ditemukan.
                             </td>
                         </tr>
+
                     <?php } ?>
 
                 </tbody>
