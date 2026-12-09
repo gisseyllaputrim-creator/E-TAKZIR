@@ -1,10 +1,7 @@
-
 <?php
 session_start();
 include 'koneksi.php';
-
 $pesan = "";
-
 if (isset($_POST['login'])) {
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $password = $_POST['password'];
@@ -16,21 +13,21 @@ if (isset($_POST['login'])) {
         $_SESSION['id_user'] = $user['id_user'];
         $_SESSION['username'] = $user['username'];
         $_SESSION['role'] = $user['role'];
-
+      
     if ($user['role'] == 'pengurus') {
-        header("Location: pengurus/dashboard.php");
+    header("Location: pengurus/dashboard.php");
     } elseif ($user['role'] == 'santri') {
-        header("Location: santri/dashboard.php");
+      header("Location: santri/dashboard.php");
     } elseif ($user['role'] == 'orang_tua') {
-        header("Location: orang_tua/dashboard.php");
-    }
-        exit;
+      header("Location: orang_tua/dashboard.php");
+    }exit;
+      
     } else {
-        $pesan = "Username atau password salah!";
+      $pesan = "Username atau password salah!";
     }
 }
 ?>
-
+  
 <!DOCTYPE html>
 <html lang="id">
 <head>
