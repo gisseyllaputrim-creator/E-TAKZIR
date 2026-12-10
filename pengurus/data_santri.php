@@ -274,9 +274,64 @@ $data = mysqli_stmt_get_result($stmt_data);
 
 <body class="bg-light">
 
-<div class="container py-4">
+<!-- NAVIGASI PENGURUS -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="dashboard.php">
+            E-TAKZIR
+        </a>
 
-    <a href="dashboard.php" class="btn btn-secondary mb-3">Kembali</a>
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarPengurus"
+            aria-controls="navbarPengurus" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarPengurus">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="dashboard.php">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active" aria-current="page"
+                        href="data_santri.php">
+                        Data Santri
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="data_pelanggaran.php">
+                        Pelanggaran
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="rekap_poin.php">
+                        Rekap Poin
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="data_orang_tua.php">
+                        Data Orang Tua
+                    </a>
+                </li>
+
+            </ul>
+
+            <a href="../logout.php" class="btn btn-light btn-sm">
+                Logout
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container py-4">
 
     <h2>Data Santri</h2>
     <p>Kelola data santri E-TAKZIR.</p>
@@ -507,5 +562,6 @@ $data = mysqli_stmt_get_result($stmt_data);
 
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

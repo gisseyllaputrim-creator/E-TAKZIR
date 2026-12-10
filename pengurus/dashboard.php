@@ -1,3 +1,4 @@
+
 <?php
 session_start();
 
@@ -52,20 +53,71 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
     <title>Dashboard Pengurus E-TAKZIR</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body class="bg-light">
 
-<nav class="navbar navbar-dark bg-success">
+<!-- NAVBAR UTAMA -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
     <div class="container">
-        <span class="navbar-brand fw-bold">E-TAKZIR</span>
-        <a href="../logout.php" class="btn btn-light btn-sm">Logout</a>
+
+        <a class="navbar-brand fw-bold" href="dashboard.php">
+            E-TAKZIR
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse" data-bs-target="#menuPengurus"
+            aria-controls="menuPengurus" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menuPengurus">
+
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                <li class="nav-item">
+                    <a class="nav-link active" href="dashboard.php">
+                        Dashboard
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="data_santri.php">
+                        Data Santri
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="data_pelanggaran.php">
+                        Pelanggaran
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="rekap_poin.php">
+                        Rekap Poin
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="data_orang_tua.php">
+                        Data Orang Tua
+                    </a>
+                </li>
+
+            </ul>
+
+            <a href="../logout.php" class="btn btn-light btn-sm">
+                Logout
+            </a>
+
+        </div>
     </div>
 </nav>
 
-<div class="container py-5">
+<div class="container py-4">
 
     <h2>Dashboard Pengurus</h2>
 
@@ -74,6 +126,62 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
         <?php echo htmlspecialchars($_SESSION['username']); ?>!
     </p>
 
+    <!-- MENU PENGELOLAAN DI BAGIAN ATAS -->
+    <h5 class="mt-4 mb-3">Menu Pengelolaan</h5>
+
+    <div class="row g-3">
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h5>Data Santri</h5>
+                <p class="text-muted">
+                    Kelola data santri pondok pesantren.
+                </p>
+                <a href="data_santri.php" class="btn btn-success mt-auto">
+                    Kelola Data Santri
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h5>Pelanggaran</h5>
+                <p class="text-muted">
+                    Catat dan kelola pelanggaran santri.
+                </p>
+                <a href="data_pelanggaran.php" class="btn btn-success mt-auto">
+                    Kelola Pelanggaran
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h5>Rekap Poin</h5>
+                <p class="text-muted">
+                    Pantau poin pelanggaran santri.
+                </p>
+                <a href="rekap_poin.php" class="btn btn-success mt-auto">
+                    Lihat Rekap Poin
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-3 col-sm-6">
+            <div class="card shadow-sm border-0 p-3 h-100">
+                <h5>Data Orang Tua</h5>
+                <p class="text-muted">
+                    Kelola akun orang tua dan hubungkan dengan santri.
+                </p>
+                <a href="data_orang_tua.php" class="btn btn-success mt-auto">
+                    Kelola Data Orang Tua
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RINGKASAN DATA -->
     <h5 class="mt-4 mb-3">Ringkasan Data</h5>
 
     <div class="row g-3">
@@ -120,7 +228,6 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
 
     </div>
 
-
     <!-- GRAFIK -->
     <div class="card shadow-sm border-0 p-4 mt-4">
 
@@ -136,56 +243,7 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
 
     </div>
 
-
-    <!-- MENU PENGELOLAAN -->
-    <h5 class="mt-5 mb-3">Menu Pengelolaan</h5>
-
-    <div class="row g-3">
-
-        <div class="col-md-4">
-            <div class="card shadow-sm p-3 h-100">
-                <h5>Data Santri</h5>
-                <p>Kelola data santri pondok pesantren.</p>
-                <a href="data_santri.php" class="btn btn-success btn-sm">
-                    Kelola Data Santri
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm p-3 h-100">
-                <h5>Pelanggaran</h5>
-                <p>Catat dan kelola pelanggaran santri.</p>
-                <a href="data_pelanggaran.php" class="btn btn-success btn-sm">
-                    Kelola Pelanggaran
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm p-3 h-100">
-                <h5>Rekap Poin</h5>
-                <p>Pantau poin pelanggaran santri.</p>
-                <a href="rekap_poin.php" class="btn btn-success btn-sm">
-                    Lihat Rekap Poin
-                </a>
-            </div>
-        </div>
-
-        <div class="col-md-4">
-            <div class="card shadow-sm p-3 h-100">
-                <h5>Data Orang Tua</h5>
-                <p>Kelola akun orang tua dan hubungkan dengan santri.</p>
-                <a href="data_orang_tua.php" class="btn btn-success btn-sm">
-                    Kelola Data Orang Tua
-                </a>
-            </div>
-        </div>
-
-    </div>
-
 </div>
-
 
 <script>
 const labelBulan = <?php echo json_encode($label_bulan); ?>;
@@ -201,9 +259,7 @@ new Chart(ctx, {
 
         datasets: [{
             label: 'Jumlah Pelanggaran',
-
             data: jumlahPelanggaran,
-
             backgroundColor: 'rgba(25, 135, 84, 0.7)',
             borderColor: 'rgb(25, 135, 84)',
             borderWidth: 1,
@@ -226,6 +282,8 @@ new Chart(ctx, {
     }
 });
 </script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>
