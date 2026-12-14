@@ -5,9 +5,7 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'pengurus') {
     header("Location: ../login.php");
     exit;
 }
-
 include '../koneksi.php';
-
 /* DATA RINGKASAN */
 $total_santri = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COUNT(*) AS total FROM santri")

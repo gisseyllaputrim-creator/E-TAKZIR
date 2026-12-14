@@ -6,11 +6,8 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'pengurus') {
     header("Location: ../login.php");
     exit;
 }
-
 include '../koneksi.php';
-
 $pesan = "";
-
 /* CEK APAKAH SANTRI BOLEH DIPILIH */
 function santriBolehDipilih($conn, $id_santri, $id_orang_tua = 0) {
     $stmt = mysqli_prepare($conn, "
