@@ -9,7 +9,6 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'pengurus') {
 
 include '../koneksi.php';
 
-/* DATA RINGKASAN */
 $total_santri = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COUNT(*) AS total FROM santri")
 )['total'];
@@ -26,7 +25,7 @@ $total_poin = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COALESCE(SUM(poin), 0) AS total FROM pelanggaran")
 )['total'];
 
-/* DATA GRAFIK PELANGGARAN PER BULAN */
+
 $label_bulan = [];
 $data_pelanggaran = [];
 
@@ -58,7 +57,7 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
 
 <body class="bg-light">
 
-<!-- NAVBAR UTAMA -->
+
 <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
     <div class="container">
 
@@ -126,7 +125,7 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
         <?php echo htmlspecialchars($_SESSION['username']); ?>!
     </p>
 
-    <!-- MENU PENGELOLAAN DI BAGIAN ATAS -->
+  
     <h5 class="mt-4 mb-3">Menu Pengelolaan</h5>
 
     <div class="row g-3">
@@ -181,7 +180,7 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
 
     </div>
 
-    <!-- RINGKASAN DATA -->
+    
     <h5 class="mt-4 mb-3">Ringkasan Data</h5>
 
     <div class="row g-3">
