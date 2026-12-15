@@ -127,11 +127,10 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
     <h2 class="fw-bold">Dashboard Orang Tua</h2>
 
     <p>
-        Selamat datang,
-        <?php echo htmlspecialchars($data_ortu['nama_orang_tua']); ?>!
+        Selamat datang Bapak <?php echo htmlspecialchars($data_ortu['nama_orang_tua']); ?>,
     </p>
 
-    <!-- PILIH ANAK -->
+    <!-- PILIH ANAK --> 
     <div class="card shadow-sm border-0 p-4 mt-3">
         <h5 class="fw-bold">Pilih Anak</h5>
 
