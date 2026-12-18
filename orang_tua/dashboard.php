@@ -8,7 +8,6 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'orang_tua') {
 }
 
 include '../koneksi.php';
-
 $id_user = $_SESSION['id_user'];
 
 // AMBIL DATA ORANG TUA
@@ -61,22 +60,28 @@ if (count($daftar_anak) == 0) {
 $id_santri = $daftar_anak[0]['id_santri'];
 
 if (isset($_GET['id_anak'])) {
-    foreach ($daftar_anak as $anak) {
+    $index_anak = 0;
+    while ($index_anak < count($daftar_anak)) {
+        $anak = $daftar_anak[$index_anak];
         if ((int) $anak['id_santri'] == (int) $_GET['id_anak']) {
             $id_santri = $anak['id_santri'];
             break;
         }
+        $index_anak++;
     }
 }
 
 // AMBIL IDENTITAS ANAK YANG DIPILIH
 $data_anak = null;
 
-foreach ($daftar_anak as $anak) {
+$index_anak = 0;
+while ($index_anak < count($daftar_anak)) {
+    $anak = $daftar_anak[$index_anak];
     if ((int) $anak['id_santri'] == (int) $id_santri) {
         $data_anak = $anak;
         break;
     }
+    $index_anak++;
 }
 
 // HITUNG TOTAL POIN
@@ -143,69 +148,57 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
                     class="form-select"
                     onchange="this.form.submit()">
 
-                <?php foreach ($daftar_anak as $anak) { ?>
+                <?php $index_anak = 0; ?>
+                <?php while ($index_anak < count($daftar_anak)) { ?>
+                    <?php $anak = $daftar_anak[$index_anak]; ?>
                     <option value="<?php echo $anak['id_santri']; ?>"
                         <?php echo ($anak['id_santri'] == $id_santri) ? 'selected' : ''; ?>>
-
                         <?php echo htmlspecialchars($anak['nama_santri']); ?>
                         - Kelas <?php echo htmlspecialchars($anak['kelas']); ?>
-
                     </option>
+                    <?php $index_anak++; ?>
                 <?php } ?>
-
             </select>
         </form>
     </div>
 
     <!-- IDENTITAS DAN TOTAL POIN -->
     <div class="row g-3 mt-3">
-
         <div class="col-md-6">
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h5 class="fw-bold">Identitas Anak</h5>
                 <hr>
-
                 <p>
                     <strong>Nama:</strong>
                     <?php echo htmlspecialchars($data_anak['nama_santri']); ?>
                 </p>
-
                 <p>
                     <strong>Kelas:</strong>
                     <?php echo htmlspecialchars($data_anak['kelas']); ?>
                 </p>
-
                 <p>
                     <strong>Jenis Kelamin:</strong>
                     <?php echo htmlspecialchars($data_anak['jenis_kelamin']); ?>
                 </p>
             </div>
         </div>
-
         <div class="col-md-6">
             <div class="card shadow-sm border-0 p-4 h-100">
                 <h5 class="fw-bold">Total Poin Pelanggaran Anak</h5>
-
                 <h1 class="text-success mt-3">
                     <?php echo $jumlah_poin['total_poin']; ?>
                 </h1>
-
                 <p class="text-muted">
                     Jumlah seluruh poin pelanggaran anak.
                 </p>
             </div>
         </div>
-
     </div>
 
-    <!-- RIWAYAT PELANGGARAN -->
     <div class="card shadow-sm border-0 p-4 mt-4">
-
         <h5 class="fw-bold">Riwayat Pelanggaran Anak</h5>
-
         <div class="table-responsive mt-3">
             <table class="table table-bordered table-striped">
-
                 <thead class="table-success">
                     <tr>
                         <th>No.</th>
@@ -217,25 +210,18 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
                 </thead>
 
                 <tbody>
-
                     <?php if (mysqli_num_rows($data_pelanggaran) > 0) { ?>
-
                         <?php $no = 1; ?>
-
                         <?php while ($row = mysqli_fetch_assoc($data_pelanggaran)) { ?>
                             <tr>
                                 <td><?php echo $no++; ?></td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['jenis_pelanggaran']); ?>
                                 </td>
-
                                 <td><?php echo $row['poin']; ?></td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['tanggal']); ?>
                                 </td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['keterangan']); ?>
                                 </td>
@@ -243,21 +229,16 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
                         <?php } ?>
 
                     <?php } else { ?>
-
                         <tr>
                             <td colspan="5" class="text-center">
                                 Belum ada riwayat pelanggaran.
                             </td>
                         </tr>
-
                     <?php } ?>
-
                 </tbody>
             </table>
         </div>
     </div>
-
 </div>
-
 </body>
 </html>
