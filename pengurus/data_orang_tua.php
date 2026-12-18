@@ -1,7 +1,5 @@
-
 <?php
 session_start();
-
 if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'pengurus') {
     header("Location: ../login.php");
     exit;
@@ -28,10 +26,8 @@ function santriBolehDipilih($conn, $id_santri, $id_orang_tua = 0) {
             )
         )
     ");
-
     mysqli_stmt_bind_param($stmt, "ii", $id_santri, $id_orang_tua);
     mysqli_stmt_execute($stmt);
-
     return mysqli_num_rows(mysqli_stmt_get_result($stmt)) > 0;
 }
 
@@ -40,17 +36,15 @@ function ambilPilihanSantri() {
     if (!isset($_POST['id_santri']) || !is_array($_POST['id_santri'])) {
         return [];
     }
-
     $hasil = [];
-
-    foreach ($_POST['id_santri'] as $id) {
+    reset($_POST['id_santri']);
+    while (($id = current($_POST['id_santri'])) !== false) {
         $id = (int) $id;
-
         if ($id > 0 && !in_array($id, $hasil)) {
             $hasil[] = $id;
         }
+        next($_POST['id_santri']);
     }
-
     return $hasil;
 }
 
@@ -76,7 +70,6 @@ if (isset($_POST['simpan'])) {
             $pesan = "Username sudah digunakan!";
         } else {
             mysqli_begin_transaction($conn);
-
             try {
                 foreach ($daftar_santri as $id) {
                     if (!santriBolehDipilih($conn, $id)) {
@@ -86,7 +79,6 @@ if (isset($_POST['simpan'])) {
 
                 $role = "orang_tua";
                 $id_santri_utama = $daftar_santri[0];
-
                 $stmt1 = mysqli_prepare($conn,
                     "INSERT INTO users (username, password, role)
                      VALUES (?, ?, ?)"
@@ -95,7 +87,6 @@ if (isset($_POST['simpan'])) {
                 mysqli_stmt_execute($stmt1);
 
                 $id_user = mysqli_insert_id($conn);
-
                 $stmt2 = mysqli_prepare($conn,
                     "INSERT INTO orang_tua
                      (id_user, id_santri, nama_orang_tua, no_hp)
@@ -106,9 +97,7 @@ if (isset($_POST['simpan'])) {
                     $id_user, $id_santri_utama, $nama, $no_hp
                 );
                 mysqli_stmt_execute($stmt2);
-
                 $id_orang_tua = mysqli_insert_id($conn);
-
                 $stmt3 = mysqli_prepare($conn,
                     "INSERT INTO hubungan_orang_tua_santri
                      (id_orang_tua, id_santri)
@@ -119,10 +108,8 @@ if (isset($_POST['simpan'])) {
                     mysqli_stmt_bind_param($stmt3, "ii", $id_orang_tua, $id);
                     mysqli_stmt_execute($stmt3);
                 }
-
                 mysqli_commit($conn);
                 $pesan = "Akun orang tua berhasil dibuat!";
-
             } catch (Throwable $e) {
                 mysqli_rollback($conn);
                 $pesan = "Gagal membuat akun. Pastikan santri belum dimiliki orang tua lain.";
@@ -140,7 +127,6 @@ if (isset($_POST['update'])) {
     $daftar_santri = ambilPilihanSantri();
     $username = trim($_POST['username']);
     $password_baru = trim($_POST['password']);
-
     $cek = mysqli_prepare($conn,
         "SELECT id_user FROM users
          WHERE username = ? AND id_user != ?"
@@ -157,7 +143,6 @@ if (isset($_POST['update'])) {
 
     } else {
         mysqli_begin_transaction($conn);
-
         try {
             foreach ($daftar_santri as $id) {
                 if (!santriBolehDipilih($conn, $id, $id_orang_tua)) {
@@ -166,7 +151,6 @@ if (isset($_POST['update'])) {
             }
 
             $id_santri_utama = $daftar_santri[0];
-
             $stmt1 = mysqli_prepare($conn,
                 "UPDATE orang_tua
                  SET nama_orang_tua = ?, no_hp = ?, id_santri = ?
@@ -180,7 +164,6 @@ if (isset($_POST['update'])) {
 
             if ($password_baru != "") {
                 $password_hash = password_hash($password_baru, PASSWORD_DEFAULT);
-
                 $stmt2 = mysqli_prepare($conn,
                     "UPDATE users
                      SET username = ?, password = ?
@@ -198,14 +181,12 @@ if (isset($_POST['update'])) {
             }
 
             mysqli_stmt_execute($stmt2);
-
             $hapus_hubungan = mysqli_prepare($conn,
                 "DELETE FROM hubungan_orang_tua_santri
                  WHERE id_orang_tua = ?"
             );
             mysqli_stmt_bind_param($hapus_hubungan, "i", $id_orang_tua);
             mysqli_stmt_execute($hapus_hubungan);
-
             $tambah_hubungan = mysqli_prepare($conn,
                 "INSERT INTO hubungan_orang_tua_santri
                  (id_orang_tua, id_santri)
@@ -219,7 +200,6 @@ if (isset($_POST['update'])) {
                 );
                 mysqli_stmt_execute($tambah_hubungan);
             }
-
             mysqli_commit($conn);
             $pesan = "Data orang tua berhasil diperbarui!";
 
@@ -233,7 +213,6 @@ if (isset($_POST['update'])) {
 /* HAPUS AKUN ORANG TUA */
 if (isset($_GET['hapus'])) {
     $id_orang_tua = (int) $_GET['hapus'];
-
     $stmt = mysqli_prepare($conn,
         "SELECT id_user FROM orang_tua WHERE id_orang_tua = ?"
     );
@@ -380,7 +359,6 @@ $data = mysqli_query($conn, "
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Data Orang Tua - E-TAKZIR</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
 
@@ -392,50 +370,41 @@ $data = mysqli_query($conn, "
         <a class="navbar-brand fw-bold" href="dashboard.php">
             E-TAKZIR
         </a>
-
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#navbarPengurus"
             aria-controls="navbarPengurus" aria-expanded="false"
             aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="collapse navbar-collapse" id="navbarPengurus">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
                 <li class="nav-item">
                     <a class="nav-link" href="dashboard.php">
                         Dashboard
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_santri.php">
                         Data Santri
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_pelanggaran.php">
                         Pelanggaran
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="rekap_poin.php">
                         Rekap Poin
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page"
                         href="data_orang_tua.php">
                         Data Orang Tua
                     </a>
                 </li>
-
             </ul>
-
             <a href="../logout.php" class="btn btn-light btn-sm">
                 Logout
             </a>
@@ -444,10 +413,8 @@ $data = mysqli_query($conn, "
 </nav>
 
 <div class="container py-4">
-
     <h2>Data Orang Tua</h2>
     <p>Kelola akun orang tua dan hubungkan dengan santri.</p>
-
     <?php if ($pesan != "") { ?>
         <div class="alert alert-info">
             <?php echo htmlspecialchars($pesan); ?>
@@ -455,24 +422,20 @@ $data = mysqli_query($conn, "
     <?php } ?>
 
     <div class="card shadow-sm p-4 mb-4">
-
         <h5 class="mb-3">
             <?php echo $edit ? "Edit Data Orang Tua" : "Tambah Akun Orang Tua"; ?>
         </h5>
 
         <form method="POST">
-
             <?php if ($edit) { ?>
                 <input type="hidden" name="id_orang_tua"
                     value="<?php echo $edit['id_orang_tua']; ?>">
-
                 <input type="hidden" name="id_user"
                     value="<?php echo $edit['id_user']; ?>">
             <?php } ?>
 
             <div class="mb-3">
                 <label class="form-label">Nama Orang Tua</label>
-
                 <input type="text"
                     name="nama_orang_tua"
                     class="form-control"
@@ -482,7 +445,6 @@ $data = mysqli_query($conn, "
 
             <div class="mb-3">
                 <label class="form-label">Nomor HP</label>
-
                 <input type="text"
                     name="no_hp"
                     class="form-control"
@@ -491,18 +453,12 @@ $data = mysqli_query($conn, "
 
             <!-- CHECKBOX PILIH SANTRI -->
             <div class="mb-3">
-
                 <label class="form-label fw-bold">Pilih Santri</label>
-
                 <div class="border rounded p-3 bg-white"
                     style="max-height: 220px; overflow-y: auto;">
-
                     <?php if (mysqli_num_rows($santri) > 0) { ?>
-
                         <?php while ($s = mysqli_fetch_assoc($santri)) { ?>
-
                             <div class="form-check mb-2">
-
                                 <input
                                     class="form-check-input"
                                     type="checkbox"
@@ -515,91 +471,61 @@ $data = mysqli_query($conn, "
                                         : "";
                                     ?>
                                 >
-
                                 <label class="form-check-label"
                                     for="santri_<?php echo $s['id_santri']; ?>">
-
                                     <?php echo htmlspecialchars($s['nama_santri']); ?>
-
                                 </label>
-
                             </div>
-
                         <?php } ?>
-
                     <?php } else { ?>
-
                         <p class="text-muted mb-0">
                             Belum ada santri yang tersedia untuk dipilih.
                         </p>
-
                     <?php } ?>
-
                 </div>
-
                 <small class="text-muted">
                     Centang satu atau beberapa santri yang merupakan anak dari orang tua tersebut.
                     Santri yang sudah terhubung dengan orang tua lain tidak ditampilkan.
                 </small>
-
             </div>
-
             <hr>
-
             <h6>Akun Login Orang Tua</h6>
-
             <div class="mb-3">
                 <label class="form-label">Username</label>
-
                 <input type="text"
                     name="username"
                     class="form-control"
                     value="<?php echo $edit ? htmlspecialchars($edit['username']) : ''; ?>"
                     required>
             </div>
-
             <div class="mb-3">
                 <label class="form-label">
                     Password
                     <?php echo $edit ? "(Kosongkan jika tidak diganti)" : ""; ?>
                 </label>
-
                 <input type="password"
                     name="password"
                     class="form-control"
                     <?php echo $edit ? "" : "required"; ?>>
             </div>
-
             <?php if ($edit) { ?>
-
                 <button type="submit" name="update" class="btn btn-primary">
                     Update Data
                 </button>
-
                 <a href="data_orang_tua.php" class="btn btn-secondary">
                     Batal
                 </a>
-
             <?php } else { ?>
-
                 <button type="submit" name="simpan" class="btn btn-success">
                     Simpan Akun Orang Tua
                 </button>
-
             <?php } ?>
-
         </form>
-
     </div>
-
     <div class="card shadow-sm p-4">
-
         <h5 class="mb-3">Daftar Orang Tua</h5>
-
         <div class="table-responsive">
-
             <table class="table table-bordered table-striped">
-
                 <thead class="table-success">
                     <tr>
                         <th>No.</th>
@@ -610,38 +536,28 @@ $data = mysqli_query($conn, "
                         <th>Aksi</th>
                     </tr>
                 </thead>
-
                 <tbody>
-
                     <?php $no = 1; ?>
-
                     <?php while ($row = mysqli_fetch_assoc($data)) { ?>
-
                         <tr>
                             <td><?php echo $no++; ?></td>
-
                             <td>
                                 <?php echo htmlspecialchars($row['nama_orang_tua']); ?>
                             </td>
-
                             <td>
                                 <?php echo htmlspecialchars($row['no_hp']); ?>
                             </td>
-
                             <td>
                                 <?php echo htmlspecialchars($row['daftar_nama_santri'] ?? '-'); ?>
                             </td>
-
                             <td>
                                 <?php echo htmlspecialchars($row['username']); ?>
                             </td>
-
                             <td>
                                 <a href="data_orang_tua.php?edit=<?php echo $row['id_orang_tua']; ?>"
                                     class="btn btn-warning btn-sm">
                                     Edit
                                 </a>
-
                                 <a href="data_orang_tua.php?hapus=<?php echo $row['id_orang_tua']; ?>"
                                     class="btn btn-danger btn-sm"
                                     onclick="return confirm('Yakin ingin menghapus akun orang tua ini? Akun login juga akan dihapus.');">
@@ -649,19 +565,12 @@ $data = mysqli_query($conn, "
                                 </a>
                             </td>
                         </tr>
-
                     <?php } ?>
-
                 </tbody>
-
             </table>
-
         </div>
-
     </div>
-
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
