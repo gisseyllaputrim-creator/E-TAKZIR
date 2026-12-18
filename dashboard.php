@@ -48,7 +48,6 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Pengurus E-TAKZIR</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body class="bg-light">
@@ -69,7 +68,6 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
     <h5 class="mt-4 mb-3">Ringkasan Data</h5>
 
     <div class="row g-3">
-
         <div class="col-md-3 col-6">
             <div class="card shadow-sm border-0 p-3 h-100">
                 <h6 class="text-muted">Total Santri</h6>

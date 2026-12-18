@@ -1,13 +1,11 @@
 <?php
 include 'koneksi.php';
-
 $pesan = "";
 
 if (isset($_POST['daftar'])) {
     $nama = mysqli_real_escape_string($conn, $_POST['nama']);
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-
     $cek = mysqli_query($conn, "SELECT * FROM users WHERE username='$username'");
 
     if (mysqli_num_rows($cek) > 0) {
@@ -56,13 +54,11 @@ if (isset($_POST['daftar'])) {
 
             <label class="form-label">Password</label>
             <input type="password" name="password" class="form-control mb-3" required>
-
             <button type="submit" name="daftar" class="btn btn-success w-100">
                 Buat Akun
             </button>
         </form>
     </div>
 </div>
-
 </body>
 </html>
