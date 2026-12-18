@@ -5,26 +5,23 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'santri') {
     header("Location: ../login.php");
     exit;
 }
-
 include '../koneksi.php';
 
 $id_user = $_SESSION['id_user'];
-
 $query = mysqli_prepare($conn, "
     SELECT * FROM santri
     WHERE id_user = ?
 ");
+
 mysqli_stmt_bind_param($query, "i", $id_user);
 mysqli_stmt_execute($query);
 $hasil = mysqli_stmt_get_result($query);
 $santri = mysqli_fetch_assoc($hasil);
-
 if (!$santri) {
     die("Data santri tidak ditemukan.");
 }
 
 $id_santri = $santri['id_santri'];
-
 $riwayat = mysqli_prepare($conn, "
     SELECT * FROM pelanggaran
     WHERE id_santri = ?
@@ -33,7 +30,6 @@ $riwayat = mysqli_prepare($conn, "
 mysqli_stmt_bind_param($riwayat, "i", $id_santri);
 mysqli_stmt_execute($riwayat);
 $data_pelanggaran = mysqli_stmt_get_result($riwayat);
-
 $total = mysqli_prepare($conn, "
     SELECT COALESCE(SUM(poin), 0) AS total_poin
     FROM pelanggaran
@@ -55,7 +51,6 @@ $jumlah_poin = mysqli_fetch_assoc($hasil_total);
 </head>
 
 <body class="bg-light">
-
 <nav class="navbar navbar-dark bg-success">
     <div class="container">
         <span class="navbar-brand fw-bold">E-TAKZIR</span>
@@ -64,12 +59,9 @@ $jumlah_poin = mysqli_fetch_assoc($hasil_total);
 </nav>
 
 <div class="container py-5">
-
     <h2>Dashboard Santri</h2>
     <p>Selamat datang, <?php echo htmlspecialchars($santri['nama_santri']); ?>!</p>
-
     <div class="row g-3 mt-3">
-
         <div class="col-md-6">
             <div class="card shadow-sm p-4 h-100">
                 <h5>Data Diri</h5>
@@ -89,12 +81,10 @@ $jumlah_poin = mysqli_fetch_assoc($hasil_total);
                 <p class="text-muted">Jumlah seluruh poin pelanggaran kamu.</p>
             </div>
         </div>
-
     </div>
 
     <div class="card shadow-sm p-4 mt-4">
         <h5>Riwayat Pelanggaran</h5>
-
         <div class="table-responsive mt-3">
             <table class="table table-bordered table-striped">
                 <thead class="table-success">
@@ -128,8 +118,6 @@ $jumlah_poin = mysqli_fetch_assoc($hasil_total);
             </table>
         </div>
     </div>
-
 </div>
-
 </body>
 </html>

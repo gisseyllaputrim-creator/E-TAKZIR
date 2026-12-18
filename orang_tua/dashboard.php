@@ -128,9 +128,7 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
 </nav>
 
 <div class="container py-5">
-
     <h2 class="fw-bold">Dashboard Orang Tua</h2>
-
     <p>
         Selamat datang Bapak <?php echo htmlspecialchars($data_ortu['nama_orang_tua']); ?>,
     </p>
@@ -138,7 +136,6 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
     <!-- PILIH ANAK --> 
     <div class="card shadow-sm border-0 p-4 mt-3">
         <h5 class="fw-bold">Pilih Anak</h5>
-
         <p class="text-muted mb-3">
             Pilih anak yang ingin dilihat data kedisiplinannya.
         </p>
@@ -147,7 +144,6 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
             <select name="id_anak"
                     class="form-select"
                     onchange="this.form.submit()">
-
                 <?php $index_anak = 0; ?>
                 <?php while ($index_anak < count($daftar_anak)) { ?>
                     <?php $anak = $daftar_anak[$index_anak]; ?>
