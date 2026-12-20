@@ -84,7 +84,7 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
                 <h2 class="text-success">
                     <?php echo $total_santri; ?>
                 </h2>
-                <small>Santri terdaftar</small>
+                <small>Santri Terdaftar</small>
             </div>
         </div>
 

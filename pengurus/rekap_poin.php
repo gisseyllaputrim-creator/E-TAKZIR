@@ -120,7 +120,7 @@ $data = mysqli_query($conn, "
                             <td><?php echo htmlspecialchars($row['kelas']); ?></td>
                             <td><?php echo $row['jumlah_pelanggaran']; ?></td>
                             <td>
-                                <strong><?php echo $row['total_poin']; ?></strong>
+                               <strong><?php echo $row['total_poin']; ?></strong>
                             </td>
                         </tr>
                     <?php } ?>
