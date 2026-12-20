@@ -1,6 +1,5 @@
 <?php
 session_start();
-
 if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'pengurus') {
     header("Location: ../login.php");
     exit;
@@ -28,7 +27,6 @@ $total_poin = mysqli_fetch_assoc(
 /* DATA GRAFIK PELANGGARAN PER BULAN */
 $label_bulan = [];
 $data_pelanggaran = [];
-
 $query_grafik = mysqli_query($conn,
     "SELECT DATE_FORMAT(tanggal, '%Y-%m') AS bulan,
             COUNT(*) AS jumlah
@@ -50,76 +48,60 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Pengurus E-TAKZIR</title>
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body class="bg-light">
 
 <!-- NAVBAR UTAMA -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm">
     <div class="container">
-
         <a class="navbar-brand fw-bold" href="dashboard.php">
             E-TAKZIR
         </a>
-
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#menuPengurus"
             aria-controls="menuPengurus" aria-expanded="false"
             aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="collapse navbar-collapse" id="menuPengurus">
-
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
                 <li class="nav-item">
                     <a class="nav-link active" href="dashboard.php">
                         Dashboard
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_santri.php">
                         Data Santri
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_pelanggaran.php">
                         Pelanggaran
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="rekap_poin.php">
                         Rekap Poin
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_orang_tua.php">
                         Data Orang Tua
                     </a>
                 </li>
-
             </ul>
-
             <a href="../logout.php" class="btn btn-light btn-sm">
                 Logout
             </a>
-
         </div>
     </div>
 </nav>
 
 <div class="container py-4">
-
     <h2>Dashboard Pengurus</h2>
-
     <p>
         Selamat datang,
         <?php echo htmlspecialchars($_SESSION['username']); ?>!
@@ -127,9 +109,7 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
 
     <!-- MENU PENGELOLAAN DI BAGIAN ATAS -->
     <h5 class="mt-4 mb-3">Menu Pengelolaan</h5>
-
     <div class="row g-3">
-
         <div class="col-md-3 col-sm-6">
             <div class="card shadow-sm border-0 p-3 h-100">
                 <h5>Data Santri</h5>
@@ -177,14 +157,11 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
                 </a>
             </div>
         </div>
-
     </div>
 
     <!-- RINGKASAN DATA -->
     <h5 class="mt-4 mb-3">Ringkasan Data</h5>
-
     <div class="row g-3">
-
         <div class="col-md-3 col-6">
             <div class="card shadow-sm border-0 p-3 h-100">
                 <h6 class="text-muted">Total Santri</h6>
@@ -224,38 +201,29 @@ while ($grafik = mysqli_fetch_assoc($query_grafik)) {
                 <small>Akumulasi poin santri</small>
             </div>
         </div>
-
     </div>
 
     <!-- GRAFIK -->
     <div class="card shadow-sm border-0 p-4 mt-4">
-
         <h5 class="mb-3">Grafik Pelanggaran Santri</h5>
-
         <p class="text-muted">
             Jumlah pelanggaran berdasarkan bulan dalam 12 bulan terakhir.
         </p>
-
         <div style="height: 300px;">
             <canvas id="grafikPelanggaran"></canvas>
         </div>
-
     </div>
-
 </div>
 
 <script>
 const labelBulan = <?php echo json_encode($label_bulan); ?>;
 const jumlahPelanggaran = <?php echo json_encode($data_pelanggaran); ?>;
-
 const ctx = document.getElementById('grafikPelanggaran');
 
 new Chart(ctx, {
     type: 'bar',
-
     data: {
         labels: labelBulan,
-
         datasets: [{
             label: 'Jumlah Pelanggaran',
             data: jumlahPelanggaran,
@@ -265,11 +233,9 @@ new Chart(ctx, {
             borderRadius: 5
         }]
     },
-
     options: {
         responsive: true,
         maintainAspectRatio: false,
-
         scales: {
             y: {
                 beginAtZero: true,
@@ -281,8 +247,6 @@ new Chart(ctx, {
     }
 });
 </script>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
-
 </body>
 </html>
