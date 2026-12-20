@@ -7,7 +7,6 @@ if (isset($_POST['daftar'])) {
     $nama = mysqli_real_escape_string($conn, $_POST['nama']);
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $password = password_hash($_POST['password'], PASSWORD_DEFAULT);
-
     $cek = mysqli_query($conn, "SELECT * FROM users WHERE username='$username'");
 
     if (mysqli_num_rows($cek) > 0) {
@@ -63,6 +62,5 @@ if (isset($_POST['daftar'])) {
         </form>
     </div>
 </div>
-
 </body>
 </html>

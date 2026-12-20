@@ -5,7 +5,6 @@ $pesan = "";
 if (isset($_POST['login'])) {
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $password = $_POST['password'];
-
     $query = mysqli_query($conn, "SELECT * FROM users WHERE username='$username'");
     $user = mysqli_fetch_assoc($query);
 
@@ -66,6 +65,5 @@ if (isset($_POST['login'])) {
         </form>
     </div>
 </div>
-
 </body>
 </html>
