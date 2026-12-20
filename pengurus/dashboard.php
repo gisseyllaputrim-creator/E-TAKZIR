@@ -11,15 +11,12 @@ include '../koneksi.php';
 $total_santri = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COUNT(*) AS total FROM santri")
 )['total'];
-
 $total_orang_tua = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COUNT(*) AS total FROM orang_tua")
 )['total'];
-
 $total_pelanggaran = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COUNT(*) AS total FROM pelanggaran")
 )['total'];
-
 $total_poin = mysqli_fetch_assoc(
     mysqli_query($conn, "SELECT COALESCE(SUM(poin), 0) AS total FROM pelanggaran")
 )['total'];
