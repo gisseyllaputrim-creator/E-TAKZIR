@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -8,7 +7,6 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'orang_tua') {
 }
 
 include '../koneksi.php';
-
 $id_user = $_SESSION['id_user'];
 
 // AMBIL DATA ORANG TUA
@@ -46,37 +44,40 @@ $query_anak = mysqli_prepare($conn, "
 mysqli_stmt_bind_param($query_anak, "i", $id_orang_tua);
 mysqli_stmt_execute($query_anak);
 $hasil_anak = mysqli_stmt_get_result($query_anak);
-
 $daftar_anak = [];
-
 while ($anak = mysqli_fetch_assoc($hasil_anak)) {
     $daftar_anak[] = $anak;
 }
-
 if (count($daftar_anak) == 0) {
     die("Data anak belum terhubung dengan akun orang tua.");
 }
 
 // PILIH ANAK
 $id_santri = $daftar_anak[0]['id_santri'];
-
 if (isset($_GET['id_anak'])) {
-    foreach ($daftar_anak as $anak) {
+    $jumlah_anak = count($daftar_anak);
+    $i = 0;
+    while ($i < $jumlah_anak) {
+        $anak = $daftar_anak[$i];
         if ((int) $anak['id_santri'] == (int) $_GET['id_anak']) {
             $id_santri = $anak['id_santri'];
             break;
         }
+        $i++;
     }
 }
 
 // AMBIL IDENTITAS ANAK YANG DIPILIH
 $data_anak = null;
-
-foreach ($daftar_anak as $anak) {
+$jumlah_anak = count($daftar_anak);
+$i = 0;
+while ($i < $jumlah_anak) {
+    $anak = $daftar_anak[$i];
     if ((int) $anak['id_santri'] == (int) $id_santri) {
         $data_anak = $anak;
         break;
     }
+    $i++;
 }
 
 // HITUNG TOTAL POIN
@@ -144,7 +145,12 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
                     class="form-select"
                     onchange="this.form.submit()">
 
-                <?php foreach ($daftar_anak as $anak) { ?>
+                <?php
+                $jumlah_anak = count($daftar_anak);
+                $i = 0;
+                while ($i < $jumlah_anak) {
+                    $anak = $daftar_anak[$i];
+                ?>
                     <option value="<?php echo $anak['id_santri']; ?>"
                         <?php echo ($anak['id_santri'] == $id_santri) ? 'selected' : ''; ?>>
 
@@ -152,7 +158,10 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
                         - Kelas <?php echo htmlspecialchars($anak['kelas']); ?>
 
                     </option>
-                <?php } ?>
+                <?php
+                    $i++;
+                }
+                ?>
 
             </select>
         </form>
@@ -242,23 +251,17 @@ $data_pelanggaran = mysqli_stmt_get_result($riwayat);
                                 </td>
                             </tr>
                         <?php } ?>
-
                     <?php } else { ?>
-
                         <tr>
                             <td colspan="5" class="text-center">
                                 Belum ada riwayat pelanggaran.
                             </td>
                         </tr>
-
                     <?php } ?>
-
                 </tbody>
             </table>
         </div>
     </div>
-
 </div>
-
 </body>
 </html>
