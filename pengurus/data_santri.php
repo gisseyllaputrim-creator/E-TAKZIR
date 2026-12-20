@@ -32,7 +32,6 @@ if (isset($_POST['simpan'])) {
 
         try {
             $role = "santri";
-
             $stmt1 = mysqli_prepare($conn,
                 "INSERT INTO users (username, password, role)
                  VALUES (?, ?, ?)"
@@ -40,10 +39,8 @@ if (isset($_POST['simpan'])) {
             mysqli_stmt_bind_param($stmt1, "sss",
                 $username, $password, $role
             );
-            mysqli_stmt_execute($stmt1);
-
+            mysqli_stmt_execute($stmt1)
             $id_user = mysqli_insert_id($conn);
-
             $stmt2 = mysqli_prepare($conn,
                 "INSERT INTO santri
                  (id_user, nama_santri, kelas, jenis_kelamin)
@@ -53,7 +50,6 @@ if (isset($_POST['simpan'])) {
                 $id_user, $nama, $kelas, $jenis_kelamin
             );
             mysqli_stmt_execute($stmt2);
-
             mysqli_commit($conn);
             $pesan = "Data santri berhasil ditambahkan!";
 
@@ -72,7 +68,6 @@ if (isset($_POST['update'])) {
     $jenis_kelamin = $_POST['jenis_kelamin'];
     $username = trim($_POST['username']);
     $password_baru = $_POST['password'];
-
     $cek = mysqli_prepare($conn,
         "SELECT id_user FROM santri WHERE id_santri = ?"
     );
@@ -85,7 +80,6 @@ if (isset($_POST['update'])) {
         $pesan = "Data santri tidak ditemukan!";
     } else {
         $id_user = $santri_lama['id_user'];
-
         $cek_username = mysqli_prepare($conn,
             "SELECT id_user FROM users
              WHERE username = ? AND id_user != ?"
@@ -138,7 +132,6 @@ if (isset($_POST['update'])) {
                 }
 
                 mysqli_stmt_execute($stmt2);
-
                 mysqli_commit($conn);
                 $pesan = "Data santri berhasil diperbarui!";
 
@@ -153,7 +146,6 @@ if (isset($_POST['update'])) {
 // HAPUS DATA SANTRI
 if (isset($_POST['hapus'])) {
     $id_santri = (int) $_POST['id_santri'];
-
     $cek = mysqli_prepare($conn,
         "SELECT id_user FROM santri WHERE id_santri = ?"
     );
@@ -173,7 +165,6 @@ if (isset($_POST['hapus'])) {
         mysqli_stmt_execute($cek_pelanggaran);
         $hasil_pelanggaran = mysqli_stmt_get_result($cek_pelanggaran);
         $jumlah_pelanggaran = mysqli_fetch_assoc($hasil_pelanggaran);
-
         $cek_orang_tua = mysqli_prepare($conn,
             "SELECT COUNT(*) AS jumlah
              FROM orang_tua WHERE id_santri = ?"
@@ -185,7 +176,6 @@ if (isset($_POST['hapus'])) {
 
         if ($jumlah_pelanggaran['jumlah'] > 0 ||
             $jumlah_orang_tua['jumlah'] > 0) {
-
             $pesan = "Santri tidak dapat dihapus karena masih memiliki data pelanggaran atau akun orang tua.";
 
         } else {
@@ -193,7 +183,6 @@ if (isset($_POST['hapus'])) {
 
             try {
                 $id_user = $santri_hapus['id_user'];
-
                 $hapus_santri = mysqli_prepare($conn,
                     "DELETE FROM santri WHERE id_santri = ?"
                 );
@@ -205,7 +194,6 @@ if (isset($_POST['hapus'])) {
                 );
                 mysqli_stmt_bind_param($hapus_user, "i", $id_user);
                 mysqli_stmt_execute($hapus_user);
-
                 mysqli_commit($conn);
                 $pesan = "Data santri berhasil dihapus!";
 
@@ -222,7 +210,6 @@ $editData = null;
 
 if (isset($_GET['edit'])) {
     $id_edit = (int) $_GET['edit'];
-
     $stmt = mysqli_prepare($conn,
         "SELECT santri.*, users.username
          FROM santri
@@ -237,7 +224,6 @@ if (isset($_GET['edit'])) {
 
 // FITUR PENCARIAN SANTRI
 $cari = isset($_GET['cari']) ? trim($_GET['cari']) : "";
-
 $sql = "SELECT santri.*, users.username
         FROM santri
         JOIN users ON santri.id_user = users.id_user";
@@ -248,7 +234,6 @@ if ($cari != "") {
 }
 
 $sql .= " ORDER BY santri.id_santri DESC";
-
 $stmt_data = mysqli_prepare($conn, $sql);
 
 if ($cari != "") {
@@ -270,7 +255,6 @@ $data = mysqli_stmt_get_result($stmt_data);
     <title>Data Santri - E-TAKZIR</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-
 <body class="bg-light">
 
 <!-- NAVIGASI PENGURUS -->
@@ -289,40 +273,33 @@ $data = mysqli_stmt_get_result($stmt_data);
 
         <div class="collapse navbar-collapse" id="navbarPengurus">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-
                 <li class="nav-item">
                     <a class="nav-link" href="dashboard.php">
                         Dashboard
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link active" aria-current="page"
                         href="data_santri.php">
                         Data Santri
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_pelanggaran.php">
                         Pelanggaran
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="rekap_poin.php">
                         Rekap Poin
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" href="data_orang_tua.php">
                         Data Orang Tua
                     </a>
                 </li>
-
             </ul>
-
             <a href="../logout.php" class="btn btn-light btn-sm">
                 Logout
             </a>
@@ -331,7 +308,6 @@ $data = mysqli_stmt_get_result($stmt_data);
 </nav>
 
 <div class="container py-4">
-
     <h2>Data Santri</h2>
     <p>Kelola data santri E-TAKZIR.</p>
 
@@ -342,15 +318,11 @@ $data = mysqli_stmt_get_result($stmt_data);
     <?php } ?>
 
     <div class="card shadow-sm p-4 mb-4">
-
         <?php if ($editData) { ?>
-
             <h5 class="mb-3">Edit Data Santri</h5>
-
             <form method="POST">
                 <input type="hidden" name="id_santri"
                     value="<?php echo $editData['id_santri']; ?>">
-
                 <div class="mb-3">
                     <label class="form-label">Nama Santri</label>
                     <input type="text" name="nama_santri"
@@ -358,7 +330,6 @@ $data = mysqli_stmt_get_result($stmt_data);
                         value="<?php echo htmlspecialchars($editData['nama_santri']); ?>"
                         required>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Kelas</label>
                     <input type="text" name="kelas"
@@ -366,7 +337,6 @@ $data = mysqli_stmt_get_result($stmt_data);
                         value="<?php echo htmlspecialchars($editData['kelas']); ?>"
                         required>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Jenis Kelamin</label>
                     <select name="jenis_kelamin" class="form-select" required>
@@ -380,7 +350,6 @@ $data = mysqli_stmt_get_result($stmt_data);
                         </option>
                     </select>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Username</label>
                     <input type="text" name="username"
@@ -388,7 +357,6 @@ $data = mysqli_stmt_get_result($stmt_data);
                         value="<?php echo htmlspecialchars($editData['username']); ?>"
                         required>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Password Baru</label>
                     <input type="password" name="password"
@@ -397,34 +365,27 @@ $data = mysqli_stmt_get_result($stmt_data);
                         Kosongkan jika tidak ingin mengganti password.
                     </small>
                 </div>
-
                 <button type="submit" name="update" class="btn btn-success">
                     Simpan Perubahan
                 </button>
-
                 <a href="data_santri.php" class="btn btn-secondary">
                     Batal
                 </a>
             </form>
 
         <?php } else { ?>
-
             <h5 class="mb-3">Tambah Santri</h5>
-
             <form method="POST">
-
                 <div class="mb-3">
                     <label class="form-label">Nama Santri</label>
                     <input type="text" name="nama_santri"
                         class="form-control" required>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Kelas</label>
                     <input type="text" name="kelas"
                         class="form-control" required>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Jenis Kelamin</label>
                     <select name="jenis_kelamin" class="form-select" required>
@@ -433,34 +394,26 @@ $data = mysqli_stmt_get_result($stmt_data);
                         <option value="Perempuan">Perempuan</option>
                     </select>
                 </div>
-
                 <hr>
                 <h6>Akun Login Santri</h6>
-
                 <div class="mb-3">
                     <label class="form-label">Username</label>
                     <input type="text" name="username"
                         class="form-control" required>
                 </div>
-
                 <div class="mb-3">
                     <label class="form-label">Password</label>
                     <input type="password" name="password"
                         class="form-control" required>
                 </div>
-
                 <button type="submit" name="simpan" class="btn btn-success">
                     Simpan Data Santri
                 </button>
-
             </form>
-
         <?php } ?>
-
     </div>
 
     <div class="card shadow-sm p-4">
-
         <h5 class="mb-3">Daftar Santri</h5>
 
         <!-- FORM PENCARIAN -->
@@ -470,11 +423,9 @@ $data = mysqli_stmt_get_result($stmt_data);
                     class="form-control"
                     placeholder="Cari nama atau kelas santri..."
                     value="<?php echo htmlspecialchars($cari); ?>">
-
                 <button type="submit" class="btn btn-primary">
                     Cari
                 </button>
-
                 <a href="data_santri.php" class="btn btn-secondary">
                     Reset
                 </a>
@@ -483,7 +434,6 @@ $data = mysqli_stmt_get_result($stmt_data);
 
         <div class="table-responsive">
             <table class="table table-bordered table-striped">
-
                 <thead class="table-success">
                     <tr>
                         <th>No.</th>
@@ -497,29 +447,22 @@ $data = mysqli_stmt_get_result($stmt_data);
 
                 <tbody>
                     <?php $no = 1; ?>
-
                     <?php if (mysqli_num_rows($data) > 0) { ?>
-
                         <?php while ($row = mysqli_fetch_assoc($data)) { ?>
                             <tr>
                                 <td><?php echo $no++; ?></td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['nama_santri']); ?>
                                 </td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['kelas']); ?>
                                 </td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['jenis_kelamin']); ?>
                                 </td>
-
                                 <td>
                                     <?php echo htmlspecialchars($row['username']); ?>
                                 </td>
-
                                 <td>
                                     <a href="data_santri.php?edit=<?php echo $row['id_santri']; ?>"
                                        class="btn btn-warning btn-sm mb-1">
@@ -528,39 +471,28 @@ $data = mysqli_stmt_get_result($stmt_data);
 
                                     <form method="POST" class="d-inline"
                                         onsubmit="return confirm('Yakin ingin menghapus data santri ini?');">
-
                                         <input type="hidden" name="id_santri"
                                             value="<?php echo $row['id_santri']; ?>">
-
                                         <button type="submit" name="hapus"
                                             class="btn btn-danger btn-sm mb-1">
                                             Hapus
                                         </button>
-
                                     </form>
                                 </td>
                             </tr>
                         <?php } ?>
-
                     <?php } else { ?>
-
                         <tr>
                             <td colspan="6" class="text-center text-muted">
                                 Data santri tidak ditemukan.
                             </td>
                         </tr>
-
                     <?php } ?>
-
                 </tbody>
-
             </table>
         </div>
-
     </div>
-
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
