@@ -39,7 +39,7 @@ if (isset($_POST['simpan'])) {
             mysqli_stmt_bind_param($stmt1, "sss",
                 $username, $password, $role
             );
-            mysqli_stmt_execute($stmt1)
+            mysqli_stmt_execute($stmt1);
             $id_user = mysqli_insert_id($conn);
             $stmt2 = mysqli_prepare($conn,
                 "INSERT INTO santri
