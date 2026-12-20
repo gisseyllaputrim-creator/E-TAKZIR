@@ -7,7 +7,6 @@ if (!isset($_SESSION['id_user']) || $_SESSION['role'] != 'pengurus') {
 }
 
 include '../koneksi.php';
-
 $data = mysqli_query($conn, "
     SELECT 
         santri.id_santri,
@@ -31,7 +30,6 @@ $data = mysqli_query($conn, "
     <title>Rekap Poin - E-TAKZIR</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 </head>
-
 <body class="bg-light">
 
 <!-- NAVIGASI PENGURUS -->
@@ -40,14 +38,12 @@ $data = mysqli_query($conn, "
         <a class="navbar-brand fw-bold" href="dashboard.php">
             E-TAKZIR
         </a>
-
         <button class="navbar-toggler" type="button"
             data-bs-toggle="collapse" data-bs-target="#navbarPengurus"
             aria-controls="navbarPengurus" aria-expanded="false"
             aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="collapse navbar-collapse" id="navbarPengurus">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
 
@@ -83,7 +79,6 @@ $data = mysqli_query($conn, "
                 </li>
 
             </ul>
-
             <a href="../logout.php" class="btn btn-light btn-sm">
                 Logout
             </a>
@@ -92,10 +87,8 @@ $data = mysqli_query($conn, "
 </nav>
 
 <div class="container py-4">
-
     <h2>Rekap Poin Pelanggaran</h2>
     <p>Ringkasan jumlah pelanggaran dan total poin setiap santri.</p>
-
     <div class="card shadow-sm p-4">
         <div class="table-responsive">
             <table class="table table-bordered table-striped">
@@ -111,7 +104,6 @@ $data = mysqli_query($conn, "
 
                 <tbody>
                     <?php $no = 1; ?>
-
                     <?php while ($row = mysqli_fetch_assoc($data)) { ?>
                         <tr>
                             <td><?php echo $no++; ?></td>
@@ -123,14 +115,11 @@ $data = mysqli_query($conn, "
                             </td>
                         </tr>
                     <?php } ?>
-
                 </tbody>
             </table>
         </div>
     </div>
-
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
